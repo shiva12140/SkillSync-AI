@@ -73,10 +73,5 @@ npm run dev
 
 ---
 
-## 👤 Developed By
-**AADI**
-- Contact: `adiexzzz@proton.me`
-- Payment UPI: `7080359767@fam`
-
 ---
 *Skillify — Converting Resumes into Realistic Interviews.*
