@@ -1,5 +1,5 @@
-// Author: Aadi (@Adiiii-i)
-// Skillify - Orbital Navigation
+// Author: Shiva (github.com/shiva12140)
+// SkillSync-AI - Orbital Navigation
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   BarChart2, 

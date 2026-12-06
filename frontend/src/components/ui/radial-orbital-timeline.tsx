@@ -1,5 +1,5 @@
-// Author: Aadi (@Adiiii-i)
-// Skillify - Radial Orbital Timeline component
+// Author: Shiva (github.com/shiva12140)
+// SkillSync-AI - Radial Orbital Timeline component
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Link, Zap } from "lucide-react";

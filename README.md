@@ -1,77 +1,63 @@
-# Skillify 🚀
-### Next-Gen AI Resume Screening & Tailoring Platform
+# ✨ SkillSync-AI — AI Resume Screening & Tailoring Platform
 
-Skillify is a premium, high-fidelity SaaS platform engineered to transform the hiring process. Built with a **cinematic obsidian aesthetic** and powered by **LLama 3.3 (Groq)**, it performs 16 critical analyses to ensure resumes cut through the ATS noise and convert into interview callbacks.
-
-![Skillify Banner](https://img.shields.io/badge/Aesthetic-Cinematic_Dark-00FFB2?style=for-the-badge)
-![Tech Stack](https://img.shields.io/badge/Stack-React_|_FastAPI_|_Groq-7C3AED?style=for-the-badge)
+**SkillSync-AI** is a full-stack AI career assistant built with **FastAPI** and **React 19 (Vite)**. Upload a PDF resume and job description to run multi-dimension ATS screening, identify skill gaps, tailor your CV, and generate matching cover letters.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-- 🟢 **AI Resume Screening**: Instant, strict ATS score breakdown (Technical Skills, Experience, Education, Domain Knowledge).
-- 🟣 **Premium Tailoring**: AI-driven CV rewriting to perfectly align with specific Job Descriptions.
-- 🔵 **Interview Prep**: Targeted interview questions, rounds to expect, and pro-tips based on the resume/JD match.
-- 🟡 **Resource Roadmap**: Auto-generated learning paths with LeetCode, YouTube, and GitHub project recommendations.
-- 🎨 **Cinematic UI**: Obsidian background with neon emerald accents, animated mesh gradients, and 3D mockups.
-- 📂 **Templates Coming Soon**: Sleek, ATS-optimized resume templates designed for conversion.
+- **ATS Resume Screening (`POST /api/analyze`):** Detailed match breakdown across technical skills, experience, education, and domain alignment.
+- **Resume Tailoring (`POST /api/tailor`):** Rewrites bullet points and summary sections to align cleanly with target job descriptions.
+- **Cover Letter Generator (`POST /api/cover-letter`):** Generates targeted, role-specific cover letters directly from your CV and JD.
+- **Combined Suite (`POST /api/premium`):** Generates both tailored resume and cover letter in one workflow.
+- **Export Support:** Export generated resumes and cover letters to PDF or DOCX right from the UI.
 
 ---
 
 ## 🛠️ Tech Stack
 
-### **Frontend**
-- **React 18** (Vite)
-- **CSS3** (Custom glassmorphism design system)
-- **html2pdf.js** (PDF generation)
-- **Framer Motion / Keyframe Animations** (Micro-interactions)
-
-### **Backend**
-- **FastAPI** (Python 3.10+)
-- **Groq SDK** (Llama-3.3-70b-versatile)
-- **PyPDF2** (Resume parsing)
-- **Uvicorn/Gunicorn** (Web server)
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React 19, Vite, Tailwind CSS, Framer Motion, Three.js |
+| **Backend** | FastAPI, Pydantic, Uvicorn, Gunicorn, PyPDF2 |
+| **AI Inference** | NVIDIA NIM API (`google/gemma-2-2b-it` via OpenAI SDK) |
+| **Deployment** | Vercel (`frontend`) + Render (`backend/render.yaml`) |
 
 ---
 
-## 🚀 Deployment Guide
+## 🚀 Local Setup
 
-### **1. Backend (Render)**
-- **Root Directory**: `backend`
-- **Build Command**: `pip install -r requirements.txt`
-- **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- **Env Vars**:
-  - `GROQ_API_KEY`: Your Groq Cloud API Key.
-  - `FRONTEND_URL`: Your Vercel domain (or `*` for development).
-
-### **2. Frontend (Vercel)**
-- **Root Directory**: `frontend`
-- **Framework Preset**: `Vite`
-- **Env Vars**:
-  - `VITE_API_URL`: Your Render Service URL (e.g. `https://skillsync-backend.onrender.com`).
-
----
-
-## 📦 Installation (Local)
-
-### **Backend**
+### 1. Clone the Repository
 ```bash
-cd backend
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload
+git clone https://github.com/shiva12140/SkillSync-AI.git
+cd SkillSync-AI
 ```
 
-### **Frontend**
+### 2. Configure Backend
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# Add your NVIDIA_API_KEY inside .env
+uvicorn main:app --reload --port 8000
+```
+
+### 3. Configure Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+*(Optional: set `VITE_API_URL=http://localhost:8000` in `frontend/.env` for local backend testing, or use `./host_locally.sh`.)*
 
 ---
 
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE).
+
 ---
-*Skillify — Converting Resumes into Realistic Interviews.*
+
+*Built by **Shiva** ([shiva12140](https://github.com/shiva12140)).*

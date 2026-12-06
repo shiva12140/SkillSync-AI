@@ -1,5 +1,5 @@
-// Author: Aadi (@Adiiii-i)
-// Skillify - Backend Communication Service
+// Author: Shiva (github.com/shiva12140)
+// SkillSync-AI - Backend Communication Service
 
 // Define the base URL for the backend.
 // In development, this points to your local server. In production, it can use an env variable.

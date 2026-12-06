@@ -1,5 +1,5 @@
-// Author: Aadi (@Adiiii-i)
-// Skillify - Core UI
+// Author: Shiva (github.com/shiva12140)
+// SkillSync-AI - Core UI
 import React, { useState, useRef, useEffect } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
@@ -602,7 +602,7 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-card border-t border-border py-10 px-6 mt-20 relative z-10 w-full flex-shrink-0">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm gap-4">
-            <p className="text-muted-foreground font-medium">developed by AADI</p>
+            <p className="text-muted-foreground font-medium">Developed by Shiva</p>
             <div className="flex gap-6 text-muted-foreground">
                 <button onClick={() => setModalContent('privacy')} className="hover:text-foreground transition-colors outline-none">Privacy Policy</button>
                 <button onClick={() => setModalContent('terms')} className="hover:text-foreground transition-colors outline-none">Terms of Service</button>
@@ -624,12 +624,28 @@ export default function App() {
                 <button onClick={() => setModalContent(null)} className="p-2 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full transition-colors"><X className="w-5 h-5"/></button>
               </div>
               <div className="p-6 overflow-y-auto text-sm text-muted-foreground space-y-4 custom-scrollbar">
-                  <p><strong>Last Updated: {new Date().toLocaleDateString()}</strong></p>
-                  <p>This is a standard boilerplate text for the <strong>{modalContent}</strong> modal. It sits directly above the core Skillify interface, ensuring users do not lose their current analysis progress.</p>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                  <h3 className="font-bold text-foreground pt-4">Data Processing</h3>
-                  <p>Your resume data is processed entirely in memory. It is sent directly to the AI Analysis endpoint via the <code>/api/analyze</code> route to extract matching strengths, weaknesses, and ATS formatting markers. It is never permanently stored on our servers.</p>
+                  <p><strong>Effective Date: {new Date().toLocaleDateString()}</strong></p>
+                  {modalContent === 'privacy' && (
+                    <>
+                      <p>SkillSync-AI values your privacy. Uploaded PDF resumes and job descriptions are parsed strictly in memory during your active analysis session and are never persisted on our servers.</p>
+                      <h3 className="font-bold text-foreground pt-2">AI Processing</h3>
+                      <p>Extracted resume text is transmitted over HTTPS to the <code>/api/analyze</code> endpoint solely to compute ATS match scores, tailored resume feedback, and cover letter drafts.</p>
+                    </>
+                  )}
+                  {modalContent === 'terms' && (
+                    <>
+                      <p>SkillSync-AI provides automated resume feedback, ATS scoring, and AI-assisted document drafting for personal career preparation.</p>
+                      <h3 className="font-bold text-foreground pt-2">User Responsibility</h3>
+                      <p>Always review generated resumes and cover letters for factual accuracy before submitting applications to employers.</p>
+                    </>
+                  )}
+                  {modalContent === 'cookie' && (
+                    <>
+                      <p>SkillSync-AI uses minimal browser storage solely to preserve UI preferences such as theme mode and active session state.</p>
+                      <h3 className="font-bold text-foreground pt-2">No Ad Tracking</h3>
+                      <p>We do not use third-party advertising trackers or sell personal usage telemetry.</p>
+                    </>
+                  )}
               </div>
            </div>
         </div>

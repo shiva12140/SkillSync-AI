@@ -18,7 +18,7 @@ from utils.parser import extract_text_from_pdf
 
 load_dotenv()
 
-app = FastAPI(title="Skillify", version="1.0.0")
+app = FastAPI(title="SkillSync-AI", version="1.0.0")
 
 # --- CORS ---
 # --- CORS ---
@@ -48,7 +48,7 @@ app.add_middleware(
 
 @app.get("/")
 def health_check():
-    return {"status": "ok", "service": "Skillify"}
+    return {"status": "ok", "service": "SkillSync-AI"}
 
 @app.post("/api/analyze", response_model=ScreeningResult)
 async def analyze_resume(
@@ -77,7 +77,7 @@ async def premium_suite(
         resume_text = extract_text_from_pdf(pdf_bytes)
         
         # Single AI call for both documents
-        result = get_premium_suite(resume_text, job_description)
+        result = await get_premium_suite(resume_text, job_description)
         return result
     except Exception as e:
         print(f"DEBUG ERROR: {str(e)}")
