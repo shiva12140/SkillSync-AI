@@ -1,6 +1,6 @@
 // Author: Shiva (github.com/shiva12140)
 // SkillSync-AI - Core UI
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import './index.css';
